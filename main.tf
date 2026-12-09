@@ -39,6 +39,15 @@ resource "aws_medialive_input" "medialive_inputs" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "vpc" {
     for_each = each.value.vpc != null ? [each.value.vpc] : []
     content {

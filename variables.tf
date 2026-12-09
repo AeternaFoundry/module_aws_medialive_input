@@ -20,6 +20,10 @@ Optional:
         - password_param (required)
         - url (required)
         - username (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vpc (block):
         - security_group_ids (optional)
         - subnet_ids (required)
@@ -47,6 +51,11 @@ EOT
       url            = string
       username       = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     vpc = optional(object({
       security_group_ids = optional(list(string))
       subnet_ids         = list(string)
